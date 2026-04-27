@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Descubra a Palavra</title>
+</head>
+<body>
+
+  <h1>Jogo: Descubra a Palavra</h1>
+
+  <input type="password" id="palavra" placeholder="Digite a palavra">
+  <input type="text" id="dica" placeholder="Digite a dica">
+  <button onclick="iniciarJogo()">Enviar</button>
+
+  <hr>
+
+  <p>Dica: <span id="mostrarDica"></span></p>
+  <p>Palavra: <span id="mostrarPalavra"></span></p>
+
+  <button onclick="chutarLetra()">Chutar letra</button>
+
+    <script>
+    var palavraSecreta = "";
+    var palavraOculta = "";
+
+    function iniciarJogo() {
+      var inputP = document.getElementById("palavra").value;
+      var inputD = document.getElementById("dica").value;
+
+      palavraSecreta = inputP.toLowerCase();
+      
+      palavraOculta = "";
+      for (var i = 0; i < palavraSecreta.length; i++) {
+        palavraOculta += "_";
+      }
+
+      document.getElementById("mostrarDica").innerHTML = inputD;
+      document.getElementById("mostrarPalavra").innerHTML = palavraOculta;
+    }
+
+    function chutarLetra() {
+      var letra = prompt("Digite uma letra:");
+      letra = letra.toLowerCase();
+
+      if (palavraSecreta.includes(letra)) {
+        var novaPalavraOculta = "";
+        
+        for (var i = 0; i < palavraSecreta.length; i++) {
+          if (palavraSecreta[i] == letra) {
+            novaPalavraOculta += letra;
+          } else {
+            novaPalavraOculta += palavraOculta[i];
+          }
+        }
+        
+        palavraOculta = novaPalavraOculta;
+        document.getElementById("mostrarPalavra").innerHTML = palavraOculta;
+      } else {
+        alert("Tem uma livia na cabeça é?");
+      }
+
+      if (palavraOculta == palavraSecreta) {
+        alert("Foi mal por ter te ofendido antes achando que tinha livianismo");
+      }
+    }
+    </script>
+
+</body>
+</html>
